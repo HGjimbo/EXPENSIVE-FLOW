@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestion de Budget </title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <span class="tag">Travail personnel</span>
+      <h1>ExpensiveFlow</h1>
+    </div>
+    <div class="date-display" id="dateJour"></div>
+  </header>
+
+  <div class="dashboard-stats">
+    <div class="bloc-info total">
+      <span class="label">Solde disponible</span>
+      <div class="valeur" id="solde-total">0,00 €</div>
+      <div class="sous-texte" id="nb-operations">0 opération(s)</div>
+    </div>
+    <div class="bloc-info plus">
+      <span class="label">Total Revenus</span>
+      <div class="valeur" id="total-plus">0,00 €</div>
+      <div class="sous-texte">Ce mois</div>
+    </div>
+    <div class="bloc-info moins">
+      <span class="label">Total Dépenses</span>
+      <div class="valeur" id="total-moins">0,00 €</div>
+      <div class="sous-texte">Ce mois</div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="main-column">
+      <div class="section-app">
+        <div class="section-header">
+          <h2>Historique</h2>
+          <span class="badge" id="count-tx">0</span>
+        </div>
+        
+        <div class="actions-filtre">
+          <button class="btn-f active" onclick="setFilter('all', this)">Tous</button>
+          <button class="btn-f" onclick="setFilter('income', this)">Entrées</button>
+          <button class="btn-f" onclick="setFilter('expense', this)">Sorties</button>
+        </div>
+
+        <div class="liste-mouvements" id="liste-mouvements">
+          <div class="vide">Aucune donnée enregistrée.</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="section-app">
+        <div class="section-header">
+          <h2>Nouvelle saisie</h2>
+        </div>
+        <div class="form-container">
+          <div class="champ">
+            <label>Type de mouvement</label>
+            <div class="selector-type">
+              <button class="type-btn active-depense" id="btnDepense" onclick="setType('expense')">Dépense</button>
+              <button class="type-btn" id="btnRevenu" onclick="setType('income')">Revenu</button>
+            </div>
+          </div>
+          
+          <div class="champ">
+            <label>Libellé</label>
+            <input type="text" id="desc-input" placeholder="ex: Loyer, Salaire..." />
+          </div>
+
+          <div class="champ">
+            <label>Somme (€)</label>
+            <input type="number" id="montant-input" placeholder="0.00" step="0.01" />
+          </div>
+
+          <div class="champ">
+            <label>Catégorie</label>
+            <select id="cat-select">
+              <option value=" Alimentation">🍔 Alimentation</option>
+              <option value=" Transport">🚗 Transport</option>
+              <option value=" Logement">🏠 Logement</option>
+              <option value=" Loisirs">🎮 Loisirs</option>
+              <option value=" Shopping">👕 Shopping</option>
+              <option value=" Salaire">💼 Salaire</option>
+              <option value=" Autre">🎁 Autre</option>
+            </select>
+          </div>
+
+          <div class="champ">
+            <label>Date</label>
+            <input type="date" id="date-input" />
+          </div>
+
+          <button class="btn-valider" onclick="enregistrer()">Ajouter l'opération</button>
+        </div>
+      </div>
+
+      <div class="section-app">
+        <div class="section-header">
+          <h2>Répartition</h2>
+        </div>
+        <div id="liste-categories">
+          <div class="vide-cat">Rien à analyser.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="alerte" id="alerte-msg"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
